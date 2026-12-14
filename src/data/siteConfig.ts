@@ -196,6 +196,7 @@ export const INITIAL_TESTIMONIALS: Testimonial[] = [
     academicLevel: 'HSC & SSC',
     hscGpa: '5.00/5.00',
     sscGpa: '4.72/5.00',
+    email: 'mehedi.hassan8@g.bracu.ac.bd',
     quote:
       'Organic chemistry was the hardest topic for me, and many students are afraid of it. He made it easy by explaining every concept step by step and focusing on understanding, not memorizing. His unique point is that he turns scary topics into simple ones.',
     rating: 5,
@@ -207,6 +208,7 @@ export const INITIAL_TESTIMONIALS: Testimonial[] = [
     academicLevel: 'HSC & SSC',
     hscGpa: '5.00/5.00',
     sscGpa: '5.00/5.00',
+    email: 'nabila.tabassum.263@northsouth.edu',
     quote:
       'He goes in depth of each topic, strict in progress checking, one hour of tutoring time was enough to cover a topic nicely.',
     rating: 5,
@@ -218,6 +220,7 @@ export const INITIAL_TESTIMONIALS: Testimonial[] = [
     academicLevel: 'HSC & SSC',
     hscGpa: '5.00/5.00',
     sscGpa: '5.00/5.00',
+    email: 'shihabiftekhar123@gmail.com',
     quote:
       'Phenomenal teaching method. He understands students very well and takes exam after a chapter ends and helps to make notes.',
     rating: 5,

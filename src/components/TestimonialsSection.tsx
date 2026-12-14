@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Star, Mail } from 'lucide-react';
 import { Testimonial } from '../types';
 
 interface TestimonialsSectionProps {
@@ -175,6 +175,15 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                           <p className="mt-0.5 text-xs text-[#3E4C63]">
                             {activeTestimonial.academicInfo}
                           </p>
+                          {activeTestimonial.email && (
+                            <a
+                              href={`mailto:${activeTestimonial.email}`}
+                              className="mt-1 inline-flex items-center gap-1.5 font-mono-meta text-xs text-[#0F6E6E] hover:underline break-all"
+                            >
+                              <Mail className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
+                              {activeTestimonial.email}
+                            </a>
+                          )}
                         </div>
                       </div>
 
@@ -255,6 +264,11 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                       )}
                     </div>
                     <p className="mt-1 text-xs text-[#64748B] line-clamp-1">{item.academicInfo}</p>
+                    {item.email && (
+                      <p className="mt-1 font-mono-meta text-[11px] text-[#0F6E6E] truncate">
+                        {item.email}
+                      </p>
+                    )}
                     <p className="mt-3 text-xs leading-relaxed text-[#3E4C63] line-clamp-2">
                       “{item.quote}”
                     </p>

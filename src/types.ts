@@ -62,6 +62,7 @@ export interface Testimonial {
   academicLevel: string;
   hscGpa: string;
   sscGpa: string;
+  email?: string;
   quote: string;
   rating: number;
   avatarUrl?: string;

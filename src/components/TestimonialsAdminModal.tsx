@@ -17,6 +17,7 @@ const EMPTY_FORM: Omit<Testimonial, 'id'> = {
   academicLevel: 'HSC & SSC',
   hscGpa: '5.00/5.00',
   sscGpa: '5.00/5.00',
+  email: '',
   quote: '',
   rating: 5,
   avatarUrl: '',
@@ -59,6 +60,7 @@ export const TestimonialsAdminModal: React.FC<TestimonialsAdminModalProps> = ({
       academicLevel: item.academicLevel,
       hscGpa: item.hscGpa,
       sscGpa: item.sscGpa,
+      email: item.email || '',
       quote: item.quote,
       rating: item.rating,
       avatarUrl: item.avatarUrl || '',
@@ -85,6 +87,7 @@ export const TestimonialsAdminModal: React.FC<TestimonialsAdminModalProps> = ({
               ...form,
               name: form.name.trim(),
               academicInfo: form.academicInfo.trim(),
+              email: form.email?.trim() || undefined,
               quote: form.quote.trim(),
               avatarUrl: form.avatarUrl?.trim() || undefined,
             }
@@ -98,6 +101,7 @@ export const TestimonialsAdminModal: React.FC<TestimonialsAdminModalProps> = ({
         ...form,
         name: form.name.trim(),
         academicInfo: form.academicInfo.trim(),
+        email: form.email?.trim() || undefined,
         quote: form.quote.trim(),
         avatarUrl: form.avatarUrl?.trim() || undefined,
       };
@@ -252,17 +256,31 @@ export const TestimonialsAdminModal: React.FC<TestimonialsAdminModalProps> = ({
                     </div>
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-medium text-[#0B172A] mb-1.5">
-                      University or institution
-                    </label>
-                    <input
-                      type="text"
-                      value={form.academicInfo}
-                      onChange={(e) => setForm({ ...form, academicInfo: e.target.value })}
-                      placeholder="1st Semester, CSE, BRAC University"
-                      className="w-full h-10 rounded-lg border border-[#0B172A]/15 px-3 text-sm text-[#0B172A] focus:border-[#0F6E6E] focus:outline-none focus:ring-2 focus:ring-[#0F6E6E]/15"
-                    />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-medium text-[#0B172A] mb-1.5">
+                        University or institution
+                      </label>
+                      <input
+                        type="text"
+                        value={form.academicInfo}
+                        onChange={(e) => setForm({ ...form, academicInfo: e.target.value })}
+                        placeholder="1st Semester, CSE, BRAC University"
+                        className="w-full h-10 rounded-lg border border-[#0B172A]/15 px-3 text-sm text-[#0B172A] focus:border-[#0F6E6E] focus:outline-none focus:ring-2 focus:ring-[#0F6E6E]/15"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-[#0B172A] mb-1.5">
+                        Student email (optional)
+                      </label>
+                      <input
+                        type="email"
+                        value={form.email || ''}
+                        onChange={(e) => setForm({ ...form, email: e.target.value })}
+                        placeholder="student@university.edu"
+                        className="w-full h-10 rounded-lg border border-[#0B172A]/15 px-3 font-mono-meta text-sm text-[#0B172A] focus:border-[#0F6E6E] focus:outline-none focus:ring-2 focus:ring-[#0F6E6E]/15"
+                      />
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

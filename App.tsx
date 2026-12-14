@@ -11,7 +11,7 @@ import { Footer } from './src/components/Footer';
 import { INITIAL_TESTIMONIALS } from './src/data/siteConfig';
 import { CourseId, CourseItem, Testimonial } from './src/types';
 
-const TESTIMONIALS_STORAGE_KEY = 'jimverse_testimonials_v1';
+const TESTIMONIALS_STORAGE_KEY = 'jimverse_testimonials_v2';
 
 const App: React.FC = () => {
   const [selectedCourseModal, setSelectedCourseModal] = useState<CourseItem | null>(null);
