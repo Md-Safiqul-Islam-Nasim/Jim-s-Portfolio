@@ -71,44 +71,54 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     setSubmitError(null);
 
     try {
-      const payload: Record<string, string> = {
-        'Student Name': formData.studentName.trim(),
-        'Phone / WhatsApp': formData.phone.trim(),
-        'Student Email': formData.email.trim() || 'Not provided',
-        'Academic Program': selectedCourseTitle,
-        'Subject Focus': formData.subjectInterest,
-        'School / College & Notes': formData.message.trim() || 'None',
-        _subject: `New Jimverse Enrollment Inquiry — ${formData.studentName.trim()} (${selectedCourseTitle})`,
-        _template: 'table',
-        _captcha: 'false',
-        _autoresponse: `Thank you for reaching out to Jimverse! We have received your enrollment inquiry for ${selectedCourseTitle} (${formData.subjectInterest}). Mahbul Hasan Jim will contact you shortly via WhatsApp or phone.`,
-      };
+      const formPayload = new FormData();
+      formPayload.append('name', formData.studentName.trim());
+      formPayload.append('phone', formData.phone.trim());
+      formPayload.append('email', formData.email.trim() || 'not-provided@jimverse.edu');
+      formPayload.append('program', selectedCourseTitle);
+      formPayload.append('subject', formData.subjectInterest);
+      formPayload.append('message', formData.message.trim() || 'No additional notes');
+      formPayload.append(
+        '_subject',
+        `New Jimverse Enrollment — ${formData.studentName.trim()} (${selectedCourseTitle})`
+      );
+      formPayload.append('_template', 'table');
+      formPayload.append('_captcha', 'false');
 
       if (formData.email.trim()) {
-        payload.email = formData.email.trim();
-        payload._replyto = formData.email.trim();
+        formPayload.append('_replyto', formData.email.trim());
       }
 
       const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_INFO.email}`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify(payload),
+        body: formPayload,
       });
 
       const result = await response.json().catch(() => null);
+      const serverMessage = typeof result?.message === 'string' ? result.message : '';
+      const isSuccess =
+        response.ok && (result?.success === 'true' || result?.success === true);
 
-      if (!response.ok || (result && result.success === 'false')) {
-        throw new Error(result?.message || 'Unable to send email right now.');
+      if (!isSuccess) {
+        if (serverMessage.toLowerCase().includes('activation')) {
+          setSubmitError(
+            `One-time activation needed: FormSubmit has sent an "Activate Form" email to ${CONTACT_INFO.email}. Once the instructor clicks that link once, all future inquiries will deliver automatically.`
+          );
+          return;
+        }
+        throw new Error(serverMessage || 'Unable to send email automatically right now.');
       }
 
       setSubmitted(true);
-    } catch {
-      setSubmitError(
-        'Could not send automatically right now. Please send directly via Email or WhatsApp below.'
-      );
+    } catch (err) {
+      const msg =
+        err instanceof Error && err.message
+          ? err.message
+          : 'Could not send automatically right now. Please send directly via Email or WhatsApp below.';
+      setSubmitError(msg);
     } finally {
       setIsSubmitting(false);
     }
