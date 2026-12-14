@@ -71,45 +71,28 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     setSubmitError(null);
 
     try {
-      const formPayload = new FormData();
-      formPayload.append('name', formData.studentName.trim());
-      formPayload.append('phone', formData.phone.trim());
-      formPayload.append('email', formData.email.trim() || 'not-provided@jimverse.edu');
-      formPayload.append('program', selectedCourseTitle);
-      formPayload.append('subject', formData.subjectInterest);
-      formPayload.append('message', formData.message.trim() || 'No additional notes');
-      formPayload.append(
-        '_subject',
-        `New Jimverse Enrollment — ${formData.studentName.trim()} (${selectedCourseTitle})`
-      );
-      formPayload.append('_template', 'table');
-      formPayload.append('_captcha', 'false');
-
-      if (formData.email.trim()) {
-        formPayload.append('_replyto', formData.email.trim());
-      }
-
-      const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_INFO.email}`, {
+      const response = await fetch('/api/enroll', {
         method: 'POST',
         headers: {
+          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: formPayload,
+        body: JSON.stringify({
+          studentName: formData.studentName.trim(),
+          phone: formData.phone.trim(),
+          email: formData.email.trim(),
+          programTitle: selectedCourseTitle,
+          subjectInterest: formData.subjectInterest,
+          message: formData.message.trim(),
+        }),
       });
 
       const result = await response.json().catch(() => null);
-      const serverMessage = typeof result?.message === 'string' ? result.message : '';
-      const isSuccess =
-        response.ok && (result?.success === 'true' || result?.success === true);
 
-      if (!isSuccess) {
-        if (serverMessage.toLowerCase().includes('activation')) {
-          setSubmitError(
-            `One-time activation needed: FormSubmit has sent an "Activate Form" email to ${CONTACT_INFO.email}. Once the instructor clicks that link once, all future inquiries will deliver automatically.`
-          );
-          return;
-        }
-        throw new Error(serverMessage || 'Unable to send email automatically right now.');
+      if (!response.ok || !result?.success) {
+        throw new Error(
+          result?.error || 'Could not send automatically right now. Please use Email or WhatsApp below.'
+        );
       }
 
       setSubmitted(true);

@@ -12,6 +12,7 @@
     "@react-three/fiber": "^9.8.2",
     "framer-motion": "^12.42.2",
     "lucide-react": "^0.562.0",
+    "nodemailer": "^10.6.7",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
     "simple-icons": "^16.37.0",
@@ -20,6 +21,7 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^22.14.0",
+    "@types/nodemailer": "^8.0.2",
     "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^5.0.0",
     "tailwindcss": "^4.3.5",
