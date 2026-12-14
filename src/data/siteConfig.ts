@@ -179,7 +179,7 @@ export const INSTRUCTOR_PROFILE: InstructorProfile = {
         'Built deep academic rigor across Organic Chemistry, Biochemistry, Medicinal Chemistry, and Human Anatomy & Physiology.',
     },
     {
-      period: '6+ Years',
+      period: '2019 – Running',
       title: 'Biology & Chemistry Mentor — Jimverse',
       institution: 'SSC, HSC, O Level & A Level Programs',
       description:
