@@ -2,16 +2,16 @@ import { ContactInfo, CourseItem, InstructorProfile, Testimonial } from '../type
 
 /**
  * ============================================================================
- * JIMVERSE — CENTRAL EDITABLE SITE CONFIGURATION
+ * JIMLEARN — CENTRAL EDITABLE SITE CONFIGURATION
  * ============================================================================
  * Update instructor details, photos, courses, contact info, or default student
  * testimonials in this single file.
  */
 
 export const SITE_BRAND = {
-  name: 'Jimverse',
+  name: 'Jimlearn',
   tagline: 'Biology & Chemistry Academy',
-  copyright: '© 2026 Jimverse. All Rights Reserved.',
+  copyright: '© 2026 Jimlearn. All Rights Reserved.',
   footerDescription:
     'A dedicated personal online teaching platform for SSC, HSC, O Level, and A Level students focused exclusively on mastering Biology and Chemistry through deep conceptual clarity.',
 };
@@ -111,12 +111,12 @@ export const COURSES: CourseItem[] = [
 ];
 
 export const INSTRUCTOR_PROFILE: InstructorProfile = {
-  brandName: 'Jimverse',
+  brandName: 'Jimlearn',
   instructorName: 'Mahbul Hasan Jim',
   roleTitle: 'Biology & Chemistry Instructor',
   // Replace '/images/instructor.jpg' or '/images/instructor-experience.jpg' anytime
   photo: '/images/instructor.jpg',
-  photoAlt: 'Instructor portrait in pharmaceutical lab coat for Jimverse',
+  photoAlt: 'Instructor portrait in pharmaceutical lab coat for Jimlearn',
   experiencePhoto: '/images/instructor-experience.jpg',
   experiencePhotoAlt: 'Instructor holding Beximco Pharma In-Plant Training Report from Department of Pharmacy, Jahangirnagar University',
   shortBio:
@@ -167,7 +167,7 @@ export const INSTRUCTOR_PROFILE: InstructorProfile = {
     {
       period: '2019 – Running',
       title: 'Biology & Chemistry Mentor',
-      institution: 'Jimverse · SSC, HSC, O Level & A Level',
+      institution: 'Jimlearn · SSC, HSC, O Level & A Level',
       description: '',
     },
     {

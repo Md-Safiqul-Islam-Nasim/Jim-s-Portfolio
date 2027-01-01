@@ -5,7 +5,7 @@ import { CONTACT_INFO, INSTRUCTOR_PROFILE } from '../data/siteConfig';
 
 export const ExperienceSection: React.FC = () => {
   const whatsappHref = `https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${encodeURIComponent(
-    'Hello Mahbul Hasan Jim, I would like to inquire about Biology & Chemistry classes on Jimverse.'
+    'Hello Mahbul Hasan Jim, I would like to inquire about Biology & Chemistry classes on Jimlearn.'
   )}`;
 
   return (

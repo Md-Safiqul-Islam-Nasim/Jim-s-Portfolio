@@ -29,7 +29,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJoinClassesClick }) 
             <div className="flex flex-wrap items-center gap-3 text-xs text-[#64748B] font-mono-meta mb-6">
               <span className="inline-flex items-center gap-2 text-[#0F6E6E] font-medium">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#0F6E6E]" />
-                Jimverse Academy
+                Jimlearn Academy
               </span>
               <span aria-hidden="true">/</span>
               <span>Biology &amp; Chemistry</span>

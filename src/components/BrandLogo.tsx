@@ -15,7 +15,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
     <a
       href="#home"
       className="group inline-flex items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F6E6E]"
-      aria-label="Jimverse Home"
+      aria-label="Jimlearn Home"
     >
       {/* Flat pharmaceutical benzene + cellular nucleus mark */}
       <span
@@ -50,7 +50,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
             isLightText ? 'text-white' : 'text-[#0B172A]'
           }`}
         >
-          Jimverse
+          Jimlearn
         </span>
         {showTagline && (
           <span

@@ -1,6 +1,6 @@
-# Jimverse — Biology & Chemistry Academy
+# Jimlearn — Biology & Chemistry Academy
 
-Official educational portfolio for **Jimverse** by **Mahbul Hasan Jim** (B.Pharm Professional & M.Pharm Running, Jahangirnagar University) — offering structured Biology and Chemistry courses for SSC, HSC, O Level, and A Level students.
+Official educational portfolio for **Jimlearn** by **Mahbul Hasan Jim** (B.Pharm Professional & M.Pharm Running, Jahangirnagar University) — offering structured Biology and Chemistry courses for SSC, HSC, O Level, and A Level students.
 
 ## Features
 

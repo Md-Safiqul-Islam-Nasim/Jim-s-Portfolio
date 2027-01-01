@@ -20,7 +20,7 @@ interface EnrollPayload {
 }
 
 const INSTRUCTOR_NAME = 'Mahbul Hasan Jim';
-const BRAND_NAME = 'Jimverse';
+const BRAND_NAME = 'Jimlearn';
 const INSTRUCTOR_PHONE_DISPLAY = '+880 1704-876208';
 const INSTRUCTOR_WHATSAPP = '8801704876208';
 
@@ -63,7 +63,7 @@ function buildInstructorEmailHtml(data: {
 
   const studentWaDigits = normalizeWhatsAppDigits(data.phone);
   const waGreeting = encodeURIComponent(
-    `Assalamu Alaikum ${data.studentName}, thank you for your inquiry on Jimverse regarding ${data.programTitle} (${data.subjectInterest}). Let's discuss your batch schedule!`
+    `Assalamu Alaikum ${data.studentName}, thank you for your inquiry on Jimlearn regarding ${data.programTitle} (${data.subjectInterest}). Let's discuss your batch schedule!`
   );
   const waLink = studentWaDigits ? `https://wa.me/${studentWaDigits}?text=${waGreeting}` : '';
   const telLink = `tel:${data.phone.replace(/[^\d+]/g, '')}`;
@@ -227,7 +227,7 @@ function buildStudentConfirmationHtml(data: {
   const safeProgram = escapeHtml(data.programTitle);
   const safeSubject = escapeHtml(data.subjectInterest);
   const instructorWaUrl = `https://wa.me/${INSTRUCTOR_WHATSAPP}?text=${encodeURIComponent(
-    `Hello ${INSTRUCTOR_NAME}, I just submitted my enrollment inquiry on Jimverse for ${data.programTitle} (${data.subjectInterest}).`
+    `Hello ${INSTRUCTOR_NAME}, I just submitted my enrollment inquiry on Jimlearn for ${data.programTitle} (${data.subjectInterest}).`
   )}`;
 
   return `<!doctype html>
@@ -333,9 +333,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       from: `"${BRAND_NAME} Enrollment" <${gmailUser}>`,
       to: gmailUser,
       replyTo: email || undefined,
-      subject: `New Jimverse Enrollment — ${studentName} (${programTitle})`,
+      subject: `New Jimlearn Enrollment — ${studentName} (${programTitle})`,
       text: [
-        `New Jimverse Enrollment Inquiry`,
+        `New Jimlearn Enrollment Inquiry`,
         `Student Name: ${studentName}`,
         `Phone / WhatsApp: ${phone}`,
         `Email: ${email || 'Not provided'}`,
@@ -376,7 +376,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     return res.status(200).json({ success: true });
   } catch (error) {
-    console.error('Jimverse enrollment email error:', error);
+    console.error('Jimlearn enrollment email error:', error);
     return res.status(500).json({
       error: 'Unable to send email right now. Please try WhatsApp or open your email app below.',
     });

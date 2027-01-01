@@ -46,12 +46,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   const buildWhatsAppUrl = (customText?: string) => {
     const text =
       customText ??
-      `Hello Jimverse, I am interested in enrolling in ${selectedCourseTitle} (${formData.subjectInterest}). Could you please share batch details?`;
+      `Hello Jimlearn, I am interested in enrolling in ${selectedCourseTitle} (${formData.subjectInterest}). Could you please share batch details?`;
     return `https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${encodeURIComponent(text)}`;
   };
 
   const buildMailtoUrl = () => {
-    const subject = `New Jimverse Enrollment Inquiry — ${formData.studentName} (${selectedCourseTitle})`;
+    const subject = `New Jimlearn Enrollment Inquiry — ${formData.studentName} (${selectedCourseTitle})`;
     const body = [
       `Student Name: ${formData.studentName}`,
       `Phone / WhatsApp: ${formData.phone}`,
@@ -132,7 +132,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[#3E4C63] sm:text-[15px]">
-            Take the next step towards academic excellence. Join Jimverse and make Biology and
+            Take the next step towards academic excellence. Join Jimlearn and make Biology and
             Chemistry easier to understand.
           </p>
         </div>
@@ -267,7 +267,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 <div className="mt-7 flex flex-col sm:flex-row items-center gap-3">
                   <a
                     href={buildWhatsAppUrl(
-                      `Hello Jimverse, my name is ${formData.studentName}. I would like to enroll in ${selectedCourseTitle} (${formData.subjectInterest}). Phone: ${formData.phone}.${formData.message ? ` Note: ${formData.message}` : ''}`
+                      `Hello Jimlearn, my name is ${formData.studentName}. I would like to enroll in ${selectedCourseTitle} (${formData.subjectInterest}). Phone: ${formData.phone}.${formData.message ? ` Note: ${formData.message}` : ''}`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -437,7 +437,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                         </a>
                         <a
                           href={buildWhatsAppUrl(
-                            `Hello Jimverse, my name is ${formData.studentName}. I would like to enroll in ${selectedCourseTitle} (${formData.subjectInterest}). Phone: ${formData.phone}.${formData.message ? ` Note: ${formData.message}` : ''}`
+                            `Hello Jimlearn, my name is ${formData.studentName}. I would like to enroll in ${selectedCourseTitle} (${formData.subjectInterest}). Phone: ${formData.phone}.${formData.message ? ` Note: ${formData.message}` : ''}`
                           )}
                           target="_blank"
                           rel="noopener noreferrer"
