@@ -1,8 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { INSTRUCTOR_PROFILE } from '../data/siteConfig';
+import { Mail, Phone } from 'lucide-react';
+import { CONTACT_INFO, INSTRUCTOR_PROFILE } from '../data/siteConfig';
 
 export const ExperienceSection: React.FC = () => {
+  const whatsappHref = `https://wa.me/${CONTACT_INFO.whatsappNumber}?text=${encodeURIComponent(
+    'Hello Mahbul Hasan Jim, I would like to inquire about Biology & Chemistry classes on Jimverse.'
+  )}`;
+
   return (
     <section
       id="experience"
@@ -24,7 +29,7 @@ export const ExperienceSection: React.FC = () => {
 
         {/* Main Profile Split */}
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-          {/* Left: Framed Portrait + Structured Academic Dossier */}
+          {/* Left: Framed Portrait + Contact Logos + Structured Academic Dossier */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -54,6 +59,44 @@ export const ExperienceSection: React.FC = () => {
                   <span className="shrink-0 rounded-md border border-[#0B172A]/10 bg-[#F8F9FB] px-2.5 py-1 font-mono-meta text-xs text-[#0B172A]">
                     6+ yrs
                   </span>
+                </div>
+
+                {/* Direct Contact Icon Bar right under photo & name */}
+                <div className="mt-4 flex flex-wrap items-center gap-2">
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#0F6E6E]/25 bg-[#EDF7F6] px-3 text-xs font-medium text-[#0B5555] transition-colors duration-150 hover:bg-[#0F6E6E] hover:text-white"
+                    aria-label="WhatsApp"
+                  >
+                    <svg
+                      className="h-4 w-4 fill-current shrink-0"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.87 11.87 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.52-5.25c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.9 9.88Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
+                    </svg>
+                    <span>WhatsApp</span>
+                  </a>
+
+                  <a
+                    href={CONTACT_INFO.phoneHref}
+                    className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#0B172A]/12 bg-[#F8F9FB] px-3 text-xs font-medium text-[#0B172A] transition-colors duration-150 hover:bg-[#0B172A] hover:text-white"
+                    aria-label={`Call ${CONTACT_INFO.phoneDisplay}`}
+                  >
+                    <Phone className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
+                    <span className="font-mono-meta">{CONTACT_INFO.phoneDisplay}</span>
+                  </a>
+
+                  <a
+                    href={`mailto:${CONTACT_INFO.email}`}
+                    className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#0B172A]/12 bg-[#F8F9FB] px-3 text-xs font-medium text-[#0B172A] transition-colors duration-150 hover:bg-[#0B172A] hover:text-white"
+                    aria-label={`Email ${CONTACT_INFO.email}`}
+                  >
+                    <Mail className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
+                    <span className="truncate">{CONTACT_INFO.email}</span>
+                  </a>
                 </div>
 
                 {/* Clean Key-Value Academic Table */}
@@ -88,7 +131,7 @@ export const ExperienceSection: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Right: Editorial Bio, Tabular Metrics, Timeline */}
+          {/* Right: Editorial Bio, Tabular Metrics, Alternating Center-Line Timeline */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -119,34 +162,72 @@ export const ExperienceSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Academic & Teaching Timeline */}
+            {/* Alternating Center-Line Academic & Teaching Timeline */}
             <div className="rounded-2xl border border-[#0B172A]/10 bg-white p-6 sm:p-8 shadow-[0_1px_2px_rgba(11,23,42,0.05)]">
               <p className="font-mono-meta text-xs text-[#64748B]">Chronology</p>
               <h3 className="mt-1 font-editorial text-xl font-medium text-[#0B172A]">
                 Academic &amp; teaching journey
               </h3>
 
-              <ol className="mt-6 space-y-6">
-                {INSTRUCTOR_PROFILE.timeline.map((item, idx) => (
-                  <li
-                    key={item.title}
-                    className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 border-t border-[#0B172A]/[0.07] pt-5 first:border-t-0 first:pt-0"
-                  >
-                    <div className="sm:col-span-3">
-                      <span className="font-mono-meta text-xs font-medium text-[#0F6E6E]">
-                        {String(idx + 1).padStart(2, '0')} · {item.period}
-                      </span>
-                    </div>
-                    <div className="sm:col-span-9">
-                      <h4 className="text-base font-semibold text-[#0B172A]">{item.title}</h4>
-                      <p className="mt-0.5 text-xs text-[#64748B]">{item.institution}</p>
-                      <p className="mt-2 text-sm leading-relaxed text-[#3E4C63]">
-                        {item.description}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
+              <div className="relative mt-8">
+                {/* Vertical center line on desktop, left line on mobile */}
+                <div
+                  className="pointer-events-none absolute top-1 bottom-1 left-[7px] sm:left-1/2 sm:-translate-x-1/2 w-px bg-[#0B172A]/15"
+                  aria-hidden="true"
+                />
+
+                <ol className="space-y-8 sm:space-y-6">
+                  {INSTRUCTOR_PROFILE.timeline.map((item, idx) => {
+                    const isLeft = idx % 2 === 0;
+                    return (
+                      <li
+                        key={`${item.title}-${idx}`}
+                        className="relative grid grid-cols-1 sm:grid-cols-2 items-start"
+                      >
+                        {/* Center Dot */}
+                        <span
+                          className="absolute top-1.5 left-[2px] sm:left-1/2 sm:-translate-x-1/2 h-[11px] w-[11px] rounded-full bg-[#0F6E6E] ring-4 ring-white"
+                          aria-hidden="true"
+                        />
+
+                        {isLeft ? (
+                          <>
+                            {/* Left Side Entry (right-aligned on desktop) */}
+                            <div className="pl-7 sm:pl-0 sm:pr-8 sm:text-right">
+                              <h4 className="text-[15px] font-semibold text-[#0F6E6E] leading-snug">
+                                {item.title}
+                              </h4>
+                              <p className="mt-1 text-xs sm:text-[13px] text-[#3E4C63]">
+                                {item.institution}
+                              </p>
+                              <p className="mt-1 font-mono-meta text-[11px] text-[#64748B]">
+                                {item.period}
+                              </p>
+                            </div>
+                            <div className="hidden sm:block" aria-hidden="true" />
+                          </>
+                        ) : (
+                          <>
+                            <div className="hidden sm:block" aria-hidden="true" />
+                            {/* Right Side Entry (left-aligned on desktop) */}
+                            <div className="pl-7 sm:pl-8 text-left">
+                              <h4 className="text-[15px] font-semibold text-[#0F6E6E] leading-snug">
+                                {item.title}
+                              </h4>
+                              <p className="mt-1 text-xs sm:text-[13px] text-[#3E4C63]">
+                                {item.institution}
+                              </p>
+                              <p className="mt-1 font-mono-meta text-[11px] text-[#64748B]">
+                                {item.period}
+                              </p>
+                            </div>
+                          </>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
             </div>
           </motion.div>
         </div>

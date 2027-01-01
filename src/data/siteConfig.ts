@@ -165,25 +165,34 @@ export const INSTRUCTOR_PROFILE: InstructorProfile = {
   ],
   timeline: [
     {
-      period: 'Current',
+      period: '2019 – Running',
+      title: 'Biology & Chemistry Mentor',
+      institution: 'Jimverse · SSC, HSC, O Level & A Level',
+      description: '',
+    },
+    {
+      period: 'Running',
       title: 'M.Pharm (Running)',
       institution: 'Department of Pharmacy, Jahangirnagar University (JU)',
-      description:
-        'Advancing specialized research and mastery in pharmaceutical chemistry, pharmacology, and human physiological systems.',
+      description: '',
     },
     {
       period: 'Completed',
       title: 'B.Pharm (Professional)',
       institution: 'Department of Pharmacy, Jahangirnagar University (JU)',
-      description:
-        'Built deep academic rigor across Organic Chemistry, Biochemistry, Medicinal Chemistry, and Human Anatomy & Physiology.',
+      description: '',
     },
     {
-      period: '2019 – Running',
-      title: 'Biology & Chemistry Mentor — Jimverse',
-      institution: 'SSC, HSC, O Level & A Level Programs',
-      description:
-        'Mentoring students to achieve GPA 5.00 and earn placements at leading institutions including BRAC University, NSU, and Mugda Medical College.',
+      period: 'Science Group',
+      title: 'Higher Secondary Certificate (HSC)',
+      institution: 'College Name (Update in siteConfig.ts)',
+      description: '',
+    },
+    {
+      period: 'Science Group',
+      title: 'Secondary School Certificate (SSC)',
+      institution: 'School Name (Update in siteConfig.ts)',
+      description: '',
     },
   ],
 };
