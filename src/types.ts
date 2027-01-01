@@ -73,6 +73,8 @@ export interface ContactInfo {
   phoneHref: string;
   whatsappNumber: string; // Digits only with country code, e.g. 8801XXXXXXXXX
   email: string;
+  linkedinUrl?: string;
+  linkedinHandle?: string;
   facebookUrl?: string;
   facebookHandle?: string;
   location: string;

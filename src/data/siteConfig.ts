@@ -236,12 +236,14 @@ export const INITIAL_TESTIMONIALS: Testimonial[] = [
   },
 ];
 
-// Update these contact details with your live WhatsApp number, phone, and email
+// Update these contact details with your live WhatsApp number, phone, email, and LinkedIn
 export const CONTACT_INFO: ContactInfo = {
   phoneDisplay: '+880 1704-876208',
   phoneHref: 'tel:+8801704876208',
   whatsappNumber: '8801704876208',
   email: 'mahbuljim@gmail.com',
+  linkedinUrl: 'https://www.linkedin.com/in/mahbul-hasan-jim-060aa8377/',
+  linkedinHandle: 'Mahbul Hasan Jim',
   location: 'Dhaka, Bangladesh (Online Live Classes Worldwide)',
   responseHours: 'Daily, 10:00 AM – 10:00 PM (BST)',
 };
